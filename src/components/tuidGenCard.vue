@@ -72,7 +72,9 @@ async function makeId(len: number): Promise<string> {
     let id = '';
     for (let i = 0; i < len; i++) {
         const byte = bytes[i];
-        id += chars[byte % chars.length];
+        if (byte !== undefined) {
+            id += chars[byte % chars.length];
+        }
     }
 
     setTimeout(() => (isLoading.value = false), 600);
@@ -100,11 +102,3 @@ watch(length, async (newLength) => {
     generatedId.value = await makeId(newLength);
 }, { immediate: true });
 </script>
-
-<style scoped>
-.m3-outlined-card {
-
-    /* Use theme RGB var when available, fallback to a subtle gray */
-    /* border: 1px solid rgba(var(--v-theme-primary, 0 0 0), 0.08); */
-}
-</style>
